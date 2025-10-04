@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gráfico 4 — Distribución 2018</title>
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: Segoe UI, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Gráfico 4️⃣ – Distribución 2018 (pastel)</h2>
+    <div class="card">
+        <div id="grafico4" style="height:400px;"></div>
+    </div>
+
+    <script>
+        google.charts.load('current', { packages: ['corechart'] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            const data = google.visualization.arrayToDataTable([
+                ['Categoría', '%'],
+                ['Pobreza moderada', 34.5],
+                ['Pobreza extrema', 7.4],
+                ['Vulnerable (carencias)', 29.3],
+                ['Vulnerable (ingresos)', 6.9],
+                ['No pobre y no vulnerable', 21.9]
+            ]);
+
+            const options = {
+                backgroundColor: '#1e1e1e',
+                pieHole: 0.35,
+                colors: ['#03DAC6', '#FFB300', '#F06292', '#64B5F6', '#AED581'],
+                legend: { textStyle: { color: '#fff' } }
+            };
+
+            new google.visualization.PieChart(document.getElementById('grafico4')).draw(data, options);
+        }
+    </script>
+</body>
+
+</html>

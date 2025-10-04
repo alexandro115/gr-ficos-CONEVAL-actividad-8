@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gráfico 2 — Pobreza extrema</title>
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: Segoe UI, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Gráfico 2️⃣ – Personas en pobreza extrema (2008–2018)</h2>
+    <div class="card">
+        <div id="grafico2" style="height:400px;"></div>
+    </div>
+
+    <script>
+        google.charts.load('current', { packages: ['corechart'] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            const data = google.visualization.arrayToDataTable([
+                ['Año', 'Millones de personas'],
+                ['2008', 12.33],
+                ['2010', 12.96],
+                ['2012', 11.53],
+                ['2014', 11.44],
+                ['2016', 9.38],
+                ['2018', 9.31]
+            ]);
+
+            const options = {
+                title: 'Personas en pobreza extrema (millones)',
+                backgroundColor: '#1e1e1e',
+                colors: ['#FFB300'],
+                legend: { textStyle: { color: '#fff' } },
+                vAxis: { title: 'Millones', textStyle: { color: '#ccc' }, titleTextStyle: { color: '#ccc' } },
+                hAxis: { textStyle: { color: '#ccc' } }
+            };
+
+            new google.visualization.ColumnChart(document.getElementById('grafico2')).draw(data, options);
+        }
+    </script>
+</body>
+
+</html>

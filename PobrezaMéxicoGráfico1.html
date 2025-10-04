@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gráfico 1 — Porcentaje de pobreza</title>
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: Segoe UI, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Gráfico 1️⃣ – Porcentaje de población en situación de pobreza (2008–2018)</h2>
+    <div class="card">
+        <div id="grafico1" style="height:400px;"></div>
+    </div>
+
+    <script>
+        google.charts.load('current', { packages: ['corechart'] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            const data = google.visualization.arrayToDataTable([
+                ['Año', 'Porcentaje (%)'],
+                ['2008', 44.4],
+                ['2010', 46.1],
+                ['2012', 45.5],
+                ['2014', 46.2],
+                ['2016', 43.6],
+                ['2018', 41.9]
+            ]);
+
+            const options = {
+                title: 'Evolución de la pobreza',
+                backgroundColor: '#1e1e1e',
+                colors: ['#64B5F6'],
+                legend: { textStyle: { color: '#fff' } },
+                hAxis: { title: 'Año', textStyle: { color: '#ccc' }, titleTextStyle: { color: '#ccc' } },
+                vAxis: { title: '% de población', textStyle: { color: '#ccc' }, titleTextStyle: { color: '#ccc' } }
+            };
+
+            new google.visualization.LineChart(document.getElementById('grafico1')).draw(data, options);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gráfico 5 — Retos sociales 2018</title>
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+        body {
+            background: #121212;
+            color: #e0e0e0;
+            font-family: Segoe UI, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Gráfico 5️⃣ – Retos sociales 2018</h2>
+    <div class="card">
+        <div id="grafico5" style="height:400px;"></div>
+    </div>
+
+    <script>
+        google.charts.load('current', { packages: ['corechart', 'bar'] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            const data = google.visualization.arrayToDataTable([
+                ['Concepto', 'Millones'],
+                ['Carecen de seguridad social', 71.7],
+                ['Ingreso insuficiente', 61.1],
+                ['Población en pobreza', 52.4],
+                ['Pobreza extrema', 9.3]
+            ]);
+
+            const options = {
+                backgroundColor: '#1e1e1e',
+                colors: ['#03DAC6'],
+                legend: { textStyle: { color: '#fff' } },
+                hAxis: { textStyle: { color: '#ccc' } },
+                vAxis: { textStyle: { color: '#ccc' } }
+            };
+
+            new google.visualization.BarChart(document.getElementById('grafico5')).draw(data, options);
+        }
+    </script>
+</body>
+
+</html>
